@@ -1,0 +1,74 @@
+/* =====================================================
+   CHRISTMAS ELEGANCE — Lociones Exclusivas
+   Detalles navideños sutiles en armonía con la paleta:
+   Borgoña (#6E141B) · Oro Champagne (#C49B57) · Blanco
+   ===================================================== */
+
+/* ── Copos de nieve sutiles ─────────────────────── */
+.xmas-snowflake {
+  position      : fixed;
+  top           : -30px;
+  color         : rgba(196, 155, 87, 0.55);
+  user-select   : none;
+  pointer-events: none;
+  z-index       : 900;
+  animation     : xmasSnowFall linear infinite;
+  text-shadow   : 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes xmasSnowFall {
+  0% {
+    transform: translateY(-30px) translateX(0) rotate(0deg);
+    opacity  : 0;
+  }
+  8%  { opacity: 0.75; }
+  90% { opacity: 0.55; }
+  100% {
+    transform: translateY(108vh) translateX(var(--swing)) rotate(360deg);
+    opacity  : 0;
+  }
+}
+
+/* ── Confetti elegante al confirmar pedido ──────── */
+.xmas-confetti-bit {
+  position      : fixed;
+  width         : 7px;
+  height        : 7px;
+  border-radius : 2px;
+  pointer-events: none;
+  z-index       : 9999;
+  animation     : xmasConfettiBurst 0.75s ease-out forwards;
+}
+
+@keyframes xmasConfettiBurst {
+  0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(480deg) scale(0.2); opacity: 0; }
+}
+
+/* ── Badge navideño armónico sobre la tarjeta ───── */
+.xmas-badge {
+  position      : absolute;
+  top           : 10px;
+  left          : 10px;
+  z-index       : 4;
+  background    : #6E141B;
+  color         : #E5CFA2;
+  font-size     : 0.56rem;
+  font-weight   : 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding       : 5px 10px;
+  border-radius : 3px;
+  box-shadow    : 0 2px 8px rgba(110, 20, 27, 0.25);
+  white-space   : nowrap;
+}
+
+@media (max-width: 640px) {
+  .xmas-badge {
+    top           : 6px;
+    left          : 6px;
+    font-size     : 0.48rem;
+    letter-spacing: 0.06em;
+    padding       : 3px 6px;
+  }
+}

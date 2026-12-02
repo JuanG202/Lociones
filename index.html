@@ -3,166 +3,236 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lociones Exclusivas - Experiencia Premium</title>
+  <title>Lociones Exclusivas — Fragancias Premium</title>
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/assets/fragancia (1).png">
+  <link rel="icon" type="image/png" href="assets/fragancia (1).png">
   <link href="assets/favicon.ico" rel="icon">
 
-  <link rel="stylesheet" href="styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="christmas.css?v=5">
 </head>
 <body>
-  <!-- Pantalla de carga épica -->
+
+  <!-- ── Pantalla de carga rápida ────────────────── -->
   <div class="loading-overlay" id="loadingOverlay">
     <div class="loading-content">
       <div class="loading-spinner"></div>
-      <div class="loading-text">Cargando fragancias exclusivas...</div>
-      <div class="loading-progress">
-        <div class="progress-bar"></div>
-      </div>
+      <div class="loading-text">Cargando fragancias...</div>
+      <div class="loading-progress"><div class="progress-bar"></div></div>
     </div>
   </div>
 
-  <!-- Partículas flotantes -->
-  <div class="particles-container">
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-    <div class="particle"></div>
-  </div>
-
-  <!-- Contenido principal -->
-  <div class="main-landing enhanced-landing hero-section">
-    <!-- Logo con efectos especiales -->
-    <div class="logo-container">
-      <div class="logo-glow"></div>
-      <img src="assets/perfu-sinfondo.png" alt="Lociones Exclusivas" class="landing-logo hero-logo">
-      <div class="logo-particles">
-        <span class="sparkle">✨</span>
-        <span class="sparkle">💎</span>
-        <span class="sparkle">⭐</span>
+  <!-- ── Header unificado ────────────────────────── -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-marquee">
+      <div class="marquee-track">
+        <span>🎄 Especial Navidad 2026</span>
+        <span>✨ Nueva Sección Lociones 1.1</span>
+        <span>💎 Más de 360 fragancias</span>
+        <span>🚀 Envío rápido</span>
+        <span>🎁 El regalo perfecto</span>
+        <span>🎄 Especial Navidad 2026</span>
+        <span>✨ Nueva Sección Lociones 1.1</span>
+        <span>💎 Más de 360 fragancias</span>
+        <span>🚀 Envío rápido</span>
+        <span>🎁 El regalo perfecto</span>
       </div>
     </div>
-
-    <!-- Título principal con efectos -->
-    <h1 class="hero-title">
-      <span class="title-word">¡Descubre</span>
-      <span class="title-word">las</span>
-      <span class="title-word">lociones</span>
-      <span class="title-word">más</span>
-      <span class="title-word neon-glow">exclusivas!</span>
-    </h1>
-
-    <!-- Subtítulo animado -->
-    <p class="subtitle hero-subtitle">
-      <span class="subtitle-line">Fragancias únicas para cada personalidad.</span>
-      <span class="subtitle-line">Elige una categoría para ver nuestras lociones premium.</span>
-    </p>
-
-    <!-- Botones con efectos especiales -->
-    <div class="button-group hero-buttons">
-      <a href="caballero.html" class="main-btn caballero hero-btn">
-        <span class="btn-text">Caballero</span>
-        <span class="btn-icon">🧔‍♂️</span>
-        <div class="btn-glow"></div>
+    <div class="header-main">
+      <nav class="header-nav">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="caballero.html">Caballero</a>
+        <a href="dama.html">Dama</a>
+        <a href="lociones-1-1.html">Lociones 1.1</a>
+      </nav>
+      <a href="index.html" class="header-logo">
+        <img src="assets/perfu-sinfondo.png" alt="Lociones Exclusivas">
+        <span class="header-logo-name">Lociones Exclusivas</span>
       </a>
-      <a href="dama.html" class="main-btn dama hero-btn">
-        <span class="btn-text">Dama</span>
-        <span class="btn-icon">👱‍♀️</span>
-        <div class="btn-glow"></div>
-      </a>
+      <div class="header-actions">
+        <a href="https://wa.me/573046640221" target="_blank" rel="noopener" class="header-wa-btn">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          Pedir ahora
+        </a>
+      </div>
     </div>
+    <nav class="mobile-cat-bar">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="caballero.html">Caballero</a>
+      <a href="dama.html">Dama</a>
+      <a href="lociones-1-1.html">Lociones 1.1</a>
+    </nav>
+  </header>
 
-    <!-- Sección extra con efectos -->
-    <div class="landing-extra hero-extra">
-      <div class="extra-content">
-        <h2 class="extra-title">
-          <span class="title-icon">✨</span>
-          Exclusividad y Estilo
-          <span class="title-icon">✨</span>
-        </h2>
-        <p class="extra-text">
-          Solo las mejores esencias, seleccionadas para ti.<br>
-          ¡Haz tu pedido y vive la experiencia de una fragancia inolvidable!
-        </p>
-        <div class="extra-features">
-          <div class="feature-item">
-            <span class="feature-icon">🌹</span>
-            <span class="feature-text">Fragancias Premium</span>
-          </div>
-          <div class="feature-item">
-            <span class="feature-icon">🚚</span>
-            <span class="feature-text">Envío Rápido</span>
-          </div>
-          <div class="feature-item">
-            <span class="feature-icon">💎</span>
-            <span class="feature-text">Calidad Garantizada</span>
-          </div>
+  <!-- ── Hero ──────────────────────────────────── -->
+  <section class="hero-section">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">🎄 Colección Especial Navidad 2026</span>
+      <h1 class="hero-title">
+        Fragancias que<br>
+        <em>enamoran</em>
+      </h1>
+      <div class="hero-divider"></div>
+      <p class="hero-subtitle">
+        Esencias únicas en 30 ml y frascos originales 1.1.<br>
+        El detalle más elegante para esta temporada navideña.
+      </p>
+      <div class="hero-buttons">
+        <a href="caballero.html" class="btn btn-gold">🧔‍♂️ &nbsp;Caballero</a>
+        <a href="dama.html" class="btn btn-outline">👱‍♀️ &nbsp;Dama</a>
+        <a href="lociones-1-1.html" class="btn btn-outline">✨ &nbsp;Lociones 1.1</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span class="hero-scroll-label">Explorar</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ── Stats strip ───────────────────────────── -->
+  <div class="stats-strip">
+    <div class="stats-item">
+      <span class="stats-num">+360</span>
+      <span class="stats-label">Fragancias</span>
+    </div>
+    <div class="stats-item">
+      <span class="stats-num">★ 4.9</span>
+      <span class="stats-label">Valoración</span>
+    </div>
+    <div class="stats-item">
+      <span class="stats-num">$17K</span>
+      <span class="stats-label">Desde</span>
+    </div>
+    <div class="stats-item">
+      <span class="stats-num">1.1</span>
+      <span class="stats-label">Frascos Originales</span>
+    </div>
+  </div>
+
+  <!-- ── Category Cards ────────────────────────── -->
+  <section class="categories-showcase">
+    <div class="section-wrap">
+      <span class="section-eyebrow">Explorar por categoría</span>
+      <h2 class="section-title">Encuentra tu <em>fragancia ideal</em></h2>
+    </div>
+    <div class="category-grid">
+
+      <a href="caballero.html" class="cat-card cat-card-caballero">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-overlay"></div>
+        <img src="assets/perfu-sinfondo.png" alt="Lociones Caballero" class="cat-card-img">
+        <div class="cat-card-body">
+          <span class="cat-card-tag">208 Fragancias · 30 ml</span>
+          <h3 class="cat-card-title">Caballero</h3>
+          <div class="cat-card-btn">Ver catálogo &nbsp;→</div>
+          <div class="cat-card-sub">Maderas · Frescos · Orientales · Acuáticos</div>
         </div>
-      </div>
-    </div>
+      </a>
 
-    <!-- Efectos de fondo adicionales -->
-    <div class="background-effects">
-      <div class="gradient-orb orb-1"></div>
-      <div class="gradient-orb orb-2"></div>
-      <div class="gradient-orb orb-3"></div>
+      <a href="dama.html" class="cat-card cat-card-dama">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-overlay"></div>
+        <img src="assets/perfu-sinfondo.png" alt="Lociones Dama" class="cat-card-img">
+        <div class="cat-card-body">
+          <span class="cat-card-tag">155 Fragancias · 30 ml</span>
+          <h3 class="cat-card-title">Dama</h3>
+          <div class="cat-card-btn">Ver catálogo &nbsp;→</div>
+          <div class="cat-card-sub">Florales · Dulces · Frutales · Orientales</div>
+        </div>
+      </a>
+
+      <a href="lociones-1-1.html" class="cat-card cat-card-uno">
+        <div class="cat-card-bg"></div>
+        <div class="cat-card-overlay"></div>
+        <img src="assets/perfu-sinfondo.png" alt="Lociones 1.1" class="cat-card-img">
+        <div class="cat-card-body">
+          <span class="cat-card-tag">55 Referencias · Hombre, Mujer & Unisex</span>
+          <h3 class="cat-card-title">Lociones 1.1</h3>
+          <div class="cat-card-btn">Ver colección &nbsp;→</div>
+          <div class="cat-card-sub">Presentación original · Hombre, Mujer y Unisex</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ── Features strip ────────────────────────── -->
+  <div class="features-strip">
+    <div class="features-inner">
+      <div class="feat-item">
+        <span class="feat-emoji">🌹</span>
+        <div class="feat-name">Alta Fijación</div>
+        <div class="feat-desc">Fragancias inspiradas en las casas perfumeras más exclusivas</div>
+      </div>
+      <div class="feat-item">
+        <span class="feat-emoji">✨</span>
+        <div class="feat-name">Línea 1.1 Original</div>
+        <div class="feat-desc">Frascos originales para hombre y mujer con excelente acabado</div>
+      </div>
+      <div class="feat-item">
+        <span class="feat-emoji">🚀</span>
+        <div class="feat-name">Envío Rápido</div>
+        <div class="feat-desc">Recibe tu pedido cómodamente donde estés</div>
+      </div>
+      <div class="feat-item">
+        <span class="feat-emoji">💬</span>
+        <div class="feat-name">Atención Directa</div>
+        <div class="feat-desc">Asesoría y pedidos inmediatos por WhatsApp</div>
+      </div>
     </div>
   </div>
 
-  <!-- Footer mejorado -->
-  <footer class="footer-credito hero-footer">
-    <div class="footer-content">
-      <span class="footer-text">Creado por</span>
-      <a href="https://www.instagram.com/juan_granja2?igsh=aTBoejZ1cTgxdXF2" target="_blank" class="footer-link">
-        Juan Pablo Granja
-      </a>
+  <!-- ── Footer ────────────────────────────────── -->
+  <footer class="site-footer">
+    <span class="footer-logo-text">Lociones Exclusivas</span>
+    <div class="footer-links">
+      <a href="index.html">Inicio</a>
+      <a href="caballero.html">Caballero</a>
+      <a href="dama.html">Dama</a>
+      <a href="lociones-1-1.html">Lociones 1.1</a>
+      <a href="https://wa.me/573046640221" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/juan_granja2?igsh=aTBoejZ1cTgxdXF2" target="_blank" rel="noopener">Instagram</a>
     </div>
+    <div class="footer-rule"></div>
+    <p class="footer-copy">© 2026 Lociones Exclusivas. Todos los derechos reservados.</p>
+    <p class="footer-credit">
+      Creado por <a href="https://www.instagram.com/juan_granja2?igsh=aTBoejZ1cTgxdXF2" target="_blank" rel="noopener">Juan Pablo Granja</a>
+    </p>
   </footer>
 
-  <!-- Scripts -->
-  <script src="modal-locion.js"></script>
+  <script src="christmas.js?v=4"></script>
+  <script src="cart.js?v=5"></script>
   <script>
-    // Script específico para el index
-    document.addEventListener('DOMContentLoaded', function() {
-      // Ocultar pantalla de carga después de 3 segundos
+    document.addEventListener('DOMContentLoaded', function () {
       setTimeout(() => {
-        const loadingOverlay = document.getElementById('loadingOverlay');
-        loadingOverlay.style.opacity = '0';
-        setTimeout(() => {
-          loadingOverlay.style.display = 'none';
-        }, 1000);
-      }, 3000);
+        const overlay = document.getElementById('loadingOverlay');
+        if (overlay) {
+          overlay.style.opacity = '0';
+          setTimeout(() => overlay.style.display = 'none', 700);
+        }
+      }, 950);
 
-      // Animación de entrada para elementos
-      const heroElements = document.querySelectorAll('.hero-title, .hero-subtitle, .hero-buttons, .hero-extra');
-      heroElements.forEach((element, index) => {
-        element.style.opacity = '0';
-        element.style.transform = 'translateY(50px)';
-        
-        setTimeout(() => {
-          element.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
-          element.style.opacity = '1';
-          element.style.transform = 'translateY(0)';
-        }, 1000 + (index * 200));
-      });
+      const header = document.getElementById('siteHeader');
+      if (header) {
+        window.addEventListener('scroll', () => {
+          header.classList.toggle('scrolled', window.scrollY > 10);
+        }, { passive: true });
+      }
 
-      // Efectos de hover mejorados para botones
-      const heroBtns = document.querySelectorAll('.hero-btn');
-      heroBtns.forEach(btn => {
-        btn.addEventListener('mouseenter', function() {
-          this.style.transform = 'scale(1.1) translateY(-5px)';
-          this.querySelector('.btn-glow').style.opacity = '1';
-        });
-        
-        btn.addEventListener('mouseleave', function() {
-          this.style.transform = 'scale(1) translateY(0)';
-          this.querySelector('.btn-glow').style.opacity = '0';
-        });
-      });
+      const heroBg = document.getElementById('heroBg');
+      if (heroBg) {
+        window.addEventListener('scroll', () => {
+          heroBg.style.transform = `scale(1.04) translateY(${window.scrollY * 0.2}px)`;
+        }, { passive: true });
+      }
     });
   </script>
 </body>
