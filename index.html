@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=7">
-  <link rel="stylesheet" href="christmas.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="christmas.css?v=6">
 </head>
 <body>
 
@@ -208,32 +208,41 @@
     </p>
   </footer>
 
-  <script src="christmas.js?v=4"></script>
-  <script src="cart.js?v=5"></script>
+  <script src="christmas.js?v=5"></script>
+  <script src="cart.js?v=6"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      setTimeout(() => {
-        const overlay = document.getElementById('loadingOverlay');
-        if (overlay) {
-          overlay.style.opacity = '0';
-          setTimeout(() => overlay.style.display = 'none', 700);
+    (function () {
+      function initHome() {
+        setTimeout(() => {
+          const overlay = document.getElementById('loadingOverlay');
+          if (overlay) {
+            overlay.style.opacity = '0';
+            overlay.style.pointerEvents = 'none';
+            setTimeout(() => overlay.style.display = 'none', 700);
+          }
+        }, 950);
+
+        const header = document.getElementById('siteHeader');
+        if (header) {
+          window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 10);
+          }, { passive: true });
         }
-      }, 950);
 
-      const header = document.getElementById('siteHeader');
-      if (header) {
-        window.addEventListener('scroll', () => {
-          header.classList.toggle('scrolled', window.scrollY > 10);
-        }, { passive: true });
+        const heroBg = document.getElementById('heroBg');
+        if (heroBg) {
+          window.addEventListener('scroll', () => {
+            heroBg.style.transform = `scale(1.04) translateY(${window.scrollY * 0.2}px)`;
+          }, { passive: true });
+        }
       }
 
-      const heroBg = document.getElementById('heroBg');
-      if (heroBg) {
-        window.addEventListener('scroll', () => {
-          heroBg.style.transform = `scale(1.04) translateY(${window.scrollY * 0.2}px)`;
-        }, { passive: true });
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHome);
+      } else {
+        initHome();
       }
-    });
+    })();
   </script>
 </body>
 </html>

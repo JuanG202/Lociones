@@ -57,8 +57,9 @@
   }
 
   document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest) return;
     const btn = e.target.closest('.btn-gold, .btn-outline, .whatsapp-btn-card, .modal-wa-cta');
-    if (btn) burstConfetti(e.clientX, e.clientY);
+    if (btn) burstConfetti(e.clientX || 0, e.clientY || 0);
   });
 
   /* ── 3. BADGES "IDEAL REGALO" EN DESTACADOS ─────── */
@@ -76,9 +77,15 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function initChristmas() {
     initSnow(24);
     // Esperar a que modal-locion.js arme .card-img-wrap
     setTimeout(addXmasBadges, 50);
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChristmas);
+  } else {
+    initChristmas();
+  }
 })();

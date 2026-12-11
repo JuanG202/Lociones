@@ -390,6 +390,7 @@
     });
 
     bodyEl.addEventListener('click', e => {
+      if (!e.target || !e.target.closest) return;
       const itemEl = e.target.closest('.cart-item');
       if (!itemEl) return;
       const id = itemEl.getAttribute('data-cart-id');
@@ -402,14 +403,21 @@
       clearBtn.addEventListener('click', clearCart);
     }
 
+    function syncCheckoutHref() {
+      const items = loadCart();
+      if (items.length > 0) {
+        const msg = buildWhatsAppMessage(items, noteInput ? noteInput.value : '');
+        checkoutBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
     if (noteInput) {
-      noteInput.addEventListener('input', () => {
-        const items = loadCart();
-        if (items.length > 0) {
-          const msg = buildWhatsAppMessage(items, noteInput.value);
-          checkoutBtn.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
-        }
-      });
+      noteInput.addEventListener('input', syncCheckoutHref);
+      noteInput.addEventListener('change', syncCheckoutHref);
+    }
+
+    if (checkoutBtn) {
+      checkoutBtn.addEventListener('click', syncCheckoutHref);
     }
 
     window.addEventListener('storage', e => {

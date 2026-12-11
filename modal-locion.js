@@ -56,7 +56,7 @@
     return found.slice(0, 4);
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function initCatalog() {
     const mainGrid = document.getElementById('main-grid');
     if (!mainGrid) return;
 
@@ -136,6 +136,13 @@
       quickCartBtn.title = 'Agregar al carrito';
       quickCartBtn.setAttribute('aria-label', 'Agregar ' + nombreTexto + ' al carrito');
       quickCartBtn.textContent = '🛒';
+      quickCartBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (window.LocionesCart) {
+          window.LocionesCart.addItem(buildCardProductData(card, 1));
+        }
+      });
       hoverActions.appendChild(quickCartBtn);
 
       const quickViewBtn = document.createElement('button');
@@ -144,6 +151,11 @@
       quickViewBtn.title = 'Ver fotos y descripción';
       quickViewBtn.setAttribute('aria-label', 'Ver detalle de ' + nombreTexto);
       quickViewBtn.textContent = '👁';
+      quickViewBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openProductModal(card);
+      });
       hoverActions.appendChild(quickViewBtn);
 
       if (waBtn) {
@@ -178,6 +190,11 @@
       detailBtn.type = 'button';
       detailBtn.className = 'card-detail-btn js-open-detail';
       detailBtn.textContent = 'Ver más →';
+      detailBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openProductModal(card);
+      });
       priceRow.appendChild(detailBtn);
       footer.appendChild(priceRow);
 
@@ -189,11 +206,21 @@
       addCartBtn.className = 'card-cart-btn js-add-cart';
       addCartBtn.textContent = '+ Carrito';
       addCartBtn.setAttribute('aria-label', 'Agregar ' + nombreTexto + ' al carrito');
+      addCartBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (window.LocionesCart) {
+          window.LocionesCart.addItem(buildCardProductData(card, 1));
+        }
+      });
       ctaGroup.appendChild(addCartBtn);
 
       if (waBtn) {
         waBtn.textContent = 'Pedir';
         waBtn.setAttribute('rel', 'noopener');
+        waBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
         ctaGroup.appendChild(waBtn);
       }
 
@@ -447,6 +474,7 @@
     });
 
     mainGrid.addEventListener('click', function (e) {
+      if (!e.target || !e.target.closest) return;
       if (e.target.closest('a[href*="wa.me"]')) return;
       const card = e.target.closest('.perfume-card-item');
       if (!card) return;
@@ -561,7 +589,13 @@
         siteHeader.classList.toggle('scrolled', window.scrollY > 10);
       }, { passive: true });
     }
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCatalog);
+  } else {
+    initCatalog();
+  }
 
   function showNoResults() {
     if (document.getElementById('no-results')) return;

@@ -9,7 +9,6 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html {
   scroll-behavior: smooth;
-  overflow-x     : clip;
 }
 
 :root {
@@ -50,15 +49,15 @@ body {
   font-family           : 'Montserrat', sans-serif;
   color                 : var(--text-dark);
   background            : var(--alabaster);
-  overflow-x            : clip;
+  overflow-x            : hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 body.modal-open { overflow: hidden; }
 
 img { max-width: 100%; display: block; }
-a   { text-decoration: none; color: inherit; }
-button { font-family: inherit; }
+a   { text-decoration: none; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button { font-family: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--alabaster); }
@@ -377,6 +376,7 @@ button { font-family: inherit; }
   gap           : 8px;
   z-index       : 2;
   opacity       : 0.6;
+  pointer-events: none;
   animation     : heroScroll 2.5s ease-in-out infinite;
 }
 .hero-scroll-label {
@@ -2003,8 +2003,15 @@ body.cart-open { overflow: hidden; }
    ════════════════════════════════════════════════════ */
 
 @media (hover: none), (max-width: 768px) {
-  .card-hover-actions { display: none; }
-  .perfume-card-item:hover { transform: none; }
+  .card-hover-actions { display: none !important; }
+  .perfume-card-item { animation: none; }
+  .perfume-card-item:hover { transform: none; box-shadow: none; }
+  .close-modal {
+    position: fixed;
+    top     : 16px;
+    right   : 16px;
+    z-index : 5020;
+  }
 }
 
 @media (max-width: 640px) {
@@ -2129,13 +2136,27 @@ body.cart-open { overflow: hidden; }
   .perfume-name { font-size: 1rem; margin-bottom: 4px; }
   .perfume-description { font-size: 0.68rem; line-height: 1.45; margin-bottom: 10px; }
   .card-footer { gap: 8px; padding-top: 10px; }
-  .card-price-row { gap: 4px; }
+  .card-price-row { align-items: center; gap: 6px; }
   .perfume-price { font-size: 1.15rem; }
-  .card-detail-btn { font-size: 0.54rem; letter-spacing: 0.06em; }
-  .card-cta-group { grid-template-columns: 1fr 1fr; gap: 5px; }
+  .card-detail-btn {
+    padding       : 6px 9px;
+    min-height    : 30px;
+    display       : inline-flex;
+    align-items   : center;
+    justify-content: center;
+    font-size     : 0.54rem;
+    letter-spacing: 0.06em;
+    border        : 1px solid var(--border);
+    border-radius : 3px;
+    background    : var(--alabaster);
+  }
+  .card-cta-group { grid-template-columns: 1fr 1fr; gap: 6px; }
   .card-cart-btn, .whatsapp-btn-card {
-    padding       : 8px 4px;
-    font-size     : 0.52rem;
+    position      : relative;
+    z-index       : 2;
+    min-height    : 36px;
+    padding       : 8px 6px;
+    font-size     : 0.54rem;
     letter-spacing: 0.06em;
   }
 
